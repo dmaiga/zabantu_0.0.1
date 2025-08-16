@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">{% if form.instance.pk %}Modifier{% else %}Créer{% endif %} un Article</h2>
+    
+    <div class="card">
+        <div class="card-body">
+            <form method="post" enctype="multipart/form-data" id="article-form">
+                {% csrf_token %}
+                
+                <!-- Section commune -->
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Titre*</label>
+                        {{ form.title }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Sous-titre</label>
+                        {{ form.subtitle }}
+                    </div>
+                </div>
+                
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Auteur(s)*</label>
+                        {{ form.authors }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Statut*</label>
+                        {{ form.status }}
+                    </div>
+                </div>
+                
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <label class="form-label">Image de couverture*</label>
+                        {{ form.cover_image }}
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label">Fichier PDF</label>
+                        {{ form.pdf_file }}
+                    </div>
+                </div>
+                
+                <!-- Switch pour publication académique -->
+                <div class="mb-3 form-check form-switch">
+                    {{ form.is_academic }}
+                    <label class="form-check-label" for="{{ form.is_academic.id_for_label }}">
+                        Publication académique
+                    </label>
+                </div>
+                
+                <!-- Section académique (cachée par défaut) -->
+                <div id="academic-fields" style="display: none;">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Éditeur/Revue*</label>
+                            {{ form.publisher }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Date de publication*</label>
+                            {{ form.publication_date }}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Résumé*</label>
+                        {{ form.abstract }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Lien Scholar</label>
+                        {{ form.scholar_link }}
+                    </div>
+                </div>
+                
+                <!-- Section contenu (cachée pour les publications académiques) -->
+                <div id="content-fields">
+                    <div class="mb-3">
+                        <label class="form-label">Catégorie</label>
+                        {{ form.category }}
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Contenu*</label>
+                        {{ form.content }}
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn btn-primary">
+                    <i class="fas fa-save me-2"></i>Enregistrer
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const academicSwitch = document.getElementById('{{ form.is_academic.id_for_label }}');
+    const academicFields = document.getElementById('academic-fields');
+    const contentFields = document.getElementById('content-fields');
+    
+    function toggleFields() {
+        if (academicSwitch.checked) {
+            academicFields.style.display = 'block';
+            contentFields.style.display = 'none';
+        } else {
+            academicFields.style.display = 'none';
+            contentFields.style.display = 'block';
+        }
+    }
+    
+    // Initial toggle
+    toggleFields();
+    
+    // Event listener
+    academicSwitch.addEventListener('change', toggleFields);
+});
+</script>
+{% endblock %}

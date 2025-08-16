@@ -1,0 +1,21 @@
+zan_env/
+.env
+
+# Python
+*.pyc
+__pycache__/
+*.pyo
+
+# Environnement
+.env
+*.sqlite3
+
+# Django
+staticfiles/
+media/
+
+# VS Code
+.vscode/
+
+# Autres
+.DS_Store
